@@ -1,0 +1,23 @@
+{"name": "ngram order 1, alpha 2", "family": "ngram", "val_logloss": 1.7663, "note": "40k-position subsample of fold 0"}
+{"name": "ngram order 2, alpha 2", "family": "ngram", "val_logloss": 1.6702, "note": "40k-position subsample of fold 0"}
+{"name": "ngram order 3, alpha 0.5", "family": "ngram", "val_logloss": 1.6568, "note": "40k-position subsample of fold 0"}
+{"name": "ngram order 3, alpha 2", "family": "ngram", "val_logloss": 1.6499, "note": "40k-position subsample of fold 0"}
+{"name": "ngram order 3, alpha 8", "family": "ngram", "val_logloss": 1.6433, "note": "40k-position subsample of fold 0"}
+{"name": "ngram order 4, alpha 2", "family": "ngram", "val_logloss": 1.7134, "note": "40k-position subsample of fold 0"}
+{"name": "ngram order 4, alpha 8", "family": "ngram", "val_logloss": 1.6636, "note": "40k-position subsample of fold 0"}
+{"name": "ngram order 5, alpha 8", "family": "ngram", "val_logloss": 1.7078, "note": "40k-position subsample of fold 0"}
+{"name": "ngram order 6, alpha 8", "family": "ngram", "val_logloss": 1.7502, "note": "40k-position subsample of fold 0"}
+{"name": "ngram order 8, alpha 8", "family": "ngram", "val_logloss": 1.8177, "note": "40k-position subsample of fold 0"}
+{"name": "lgbm 30% pos, lr.05 leaves63 minleaf200 ff.5 l2=1, categorical lags", "family": "lgbm", "val_logloss": 1.48608, "best_iter": 139}
+{"name": "lgbm 30% pos, same, lags treated as numeric", "family": "lgbm", "val_logloss": 1.48084, "best_iter": 162}
+{"name": "lgbm 30% pos, lr.03 leaves31 minleaf500 ff.3 l2=5 cat_smooth50", "family": "lgbm", "val_logloss": 1.47696, "best_iter": 487}
+{"name": "lgbm 100% pos, lr.04 leaves31 minleaf800 ff.3 l2=5 cat_smooth50 (final)", "family": "lgbm", "val_logloss": 1.45998, "best_iter": 809}
+{"name": "gru d192 L2 dropout.2, 30 epochs (final 'gru')", "family": "gru", "val_logloss": 1.4385}
+{"name": "gru d192 L2 dropout.2, 25 epochs", "family": "gru", "val_logloss": 1.4366}
+{"name": "gru d256 L2 dropout.25, 25 epochs", "family": "gru", "val_logloss": 1.443}
+{"name": "gru d192 1 layer, 25 epochs", "family": "gru", "val_logloss": 1.4409}
+{"name": "transformer learned pos-emb d128 L4 dropout.1 (early-stopped: best epoch 15, overfits after)", "family": "transformer", "val_logloss": 1.4919}
+{"name": "transformer ALiBi d128 L4 dropout.2 wd.05 lr1e-3, 25 ep", "family": "transformer", "val_logloss": 1.4651}
+{"name": "transformer ALiBi d128 L4 dropout.2 wd.05 lr1.5e-3, 40 ep (final)", "family": "transformer", "val_logloss": 1.4517}
+{"name": "tcn d160 k3 dil1..32 dropout.15 wd.01, 25 ep (best epoch 9 = 1.4501, then overfits)", "family": "tcn", "val_logloss": 1.4817}
+{"name": "tcn dropout.3 wd.05, 12 ep (final)", "family": "tcn", "val_logloss": 1.4445}

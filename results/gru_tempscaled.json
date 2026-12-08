@@ -1,0 +1,19 @@
+{
+ "models": [
+  "gru"
+ ],
+ "method": "geo",
+ "weights": {
+  "gru": 0.9661
+ },
+ "temperature": 0.9999,
+ "nested_cv_logloss": 1.4391964673995972,
+ "test_logloss": 1.4610379384204781,
+ "test_acc": 0.56,
+ "members": {
+  "gru": {
+   "cv": 1.4400326013565063,
+   "test": 1.4624404907226562
+  }
+ }
+}

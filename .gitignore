@@ -1,0 +1,13 @@
+data/*.csv
+data/*.parquet
+data/*.npz
+artifacts/*.pt
+scratch/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+report/*.aux
+report/*.log
+report/*.out
+results/preds/*_oof.npy
+results/generation_samples.npz

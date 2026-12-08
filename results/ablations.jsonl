@@ -1,0 +1,25 @@
+{"part": "gru", "setting": "full", "val_logloss": 1.4366}
+{"part": "gru", "setting": "-sensors", "val_logloss": 1.4491, "input_kw": {"use_sensors": false}}
+{"part": "gru", "setting": "-telemetry ch (core sensors only)", "val_logloss": 1.4369, "input_kw": {"sensor_idx": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}}
+{"part": "gru", "setting": "-time gaps/timestamps", "val_logloss": 1.4512, "input_kw": {"use_time": false}}
+{"part": "gru", "setting": "-context (shift/operator/device/fw)", "val_logloss": 1.4357, "input_kw": {"use_context": false}}
+{"part": "gru", "setting": "1 layer", "val_logloss": 1.4409, "model_kw": {"n_layers": 1}}
+{"part": "gru", "setting": "d_model 256", "val_logloss": 1.443, "model_kw": {"d_model": 256, "dropout": 0.25}}
+{"part": "gru", "setting": "loss only on test-like positions", "val_logloss": 1.4621, "train_kw": {"early_w": 0.0}}
+{"part": "gru", "setting": "full, seed 1 (noise check)", "val_logloss": 1.4363, "seed": 1}
+{"part": "gru", "setting": "full, seed 2 (noise check)", "val_logloss": 1.4385, "seed": 2}
+{"part": "gbdt", "setting": "full", "val_logloss": 1.4769536256790161, "groups": ["context", "counts", "ewm", "lags", "pos", "recency", "runs", "sensors", "sev", "timing"]}
+{"part": "gbdt", "setting": "-context", "val_logloss": 1.4770872592926025, "groups": ["counts", "ewm", "lags", "pos", "recency", "runs", "sensors", "sev", "timing"]}
+{"part": "gbdt", "setting": "-counts", "val_logloss": 1.481447458267212, "groups": ["context", "ewm", "lags", "pos", "recency", "runs", "sensors", "sev", "timing"]}
+{"part": "gbdt", "setting": "-ewm", "val_logloss": 1.4796088933944702, "groups": ["context", "counts", "lags", "pos", "recency", "runs", "sensors", "sev", "timing"]}
+{"part": "gbdt", "setting": "-lags", "val_logloss": 1.4744495153427124, "groups": ["context", "counts", "ewm", "pos", "recency", "runs", "sensors", "sev", "timing"]}
+{"part": "gbdt", "setting": "-pos", "val_logloss": 1.4763221740722656, "groups": ["context", "counts", "ewm", "lags", "recency", "runs", "sensors", "sev", "timing"]}
+{"part": "gbdt", "setting": "-recency", "val_logloss": 1.4828952550888062, "groups": ["context", "counts", "ewm", "lags", "pos", "runs", "sensors", "sev", "timing"]}
+{"part": "gbdt", "setting": "-runs", "val_logloss": 1.477439284324646, "groups": ["context", "counts", "ewm", "lags", "pos", "recency", "sensors", "sev", "timing"]}
+{"part": "gbdt", "setting": "-sensors", "val_logloss": 1.4869600534439087, "groups": ["context", "counts", "ewm", "lags", "pos", "recency", "runs", "sev", "timing"]}
+{"part": "gbdt", "setting": "-sev", "val_logloss": 1.4766769409179688, "groups": ["context", "counts", "ewm", "lags", "pos", "recency", "runs", "sensors", "timing"]}
+{"part": "gbdt", "setting": "-timing", "val_logloss": 1.4785267114639282, "groups": ["context", "counts", "ewm", "lags", "pos", "recency", "runs", "sensors", "sev"]}
+{"part": "gbdt", "setting": "+rle", "val_logloss": 1.4788236618041992, "groups": ["context", "counts", "ewm", "lags", "pos", "recency", "rle", "runs", "sensors", "sev", "timing"]}
+{"part": "gbdt", "setting": "short context only (lags, last 10 events)", "val_logloss": 1.5732582807540894, "groups": ["lags"]}
+{"part": "gbdt", "setting": "lags+counts+recency (no sensors/time/context)", "val_logloss": 1.488501787185669, "groups": ["counts", "ewm", "lags", "recency", "runs"]}
+{"part": "gbdt", "setting": "linear model (multinomial LR) on same features", "val_logloss": 1.5286370515823364}

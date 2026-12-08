@@ -1,0 +1,19 @@
+{
+ "models": [
+  "tcn"
+ ],
+ "method": "geo",
+ "weights": {
+  "tcn": 0.9211
+ },
+ "temperature": 0.9997,
+ "nested_cv_logloss": 1.4398301839828491,
+ "test_logloss": 1.427735415332827,
+ "test_acc": 0.5733333333333334,
+ "members": {
+  "tcn": {
+   "cv": 1.444506049156189,
+   "test": 1.430923342704773
+  }
+ }
+}

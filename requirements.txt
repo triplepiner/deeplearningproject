@@ -1,0 +1,13 @@
+# Tested with Python 3.13 on macOS (Apple M4 Max, PyTorch MPS backend).
+# CUDA or CPU also work: src/train_seq.get_device() picks the best available device.
+numpy>=2.1
+pandas>=2.2
+pyarrow>=15          # parquet cache of the CSVs (optional but faster)
+scipy>=1.13
+scikit-learn>=1.5
+lightgbm>=4.5
+torch>=2.4
+matplotlib>=3.9
+jupyter
+nbformat
+nbconvert

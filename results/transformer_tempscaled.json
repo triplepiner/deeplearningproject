@@ -1,0 +1,19 @@
+{
+ "models": [
+  "transformer"
+ ],
+ "method": "geo",
+ "weights": {
+  "transformer": 0.9599
+ },
+ "temperature": 0.9998,
+ "nested_cv_logloss": 1.4509551525115967,
+ "test_logloss": 1.479708152403849,
+ "test_acc": 0.5444444444444444,
+ "members": {
+  "transformer": {
+   "cv": 1.4520649909973145,
+   "test": 1.4818660020828247
+  }
+ }
+}

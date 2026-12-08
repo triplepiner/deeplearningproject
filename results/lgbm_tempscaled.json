@@ -1,0 +1,19 @@
+{
+ "models": [
+  "lgbm"
+ ],
+ "method": "geo",
+ "weights": {
+  "lgbm": 1.0057
+ },
+ "temperature": 1.0,
+ "nested_cv_logloss": 1.4597105979919434,
+ "test_logloss": 1.4656514154052322,
+ "test_acc": 0.5611111111111111,
+ "members": {
+  "lgbm": {
+   "cv": 1.4597231149673462,
+   "test": 1.465635895729065
+  }
+ }
+}
