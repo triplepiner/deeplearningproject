@@ -22,5 +22,3 @@ python -m src.ablations --part gbdt
 python -m src.generate                                   # generative rollouts + diagnostics
 
 jupyter nbconvert --to notebook --execute --inplace EventFlow.ipynb   # tables/figures from cached results
-(cd report && python make_numbers.py && pdflatex -interaction=nonstopmode report.tex >/dev/null \
-                && pdflatex -interaction=nonstopmode report.tex >/dev/null)

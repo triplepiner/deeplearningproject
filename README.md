@@ -14,14 +14,14 @@ Next-event prediction from timestamped operational histories, scored by multicla
 | GRU (best single model: 2nd seed, 25 epochs) | 1.437 | 1.460 |
 | **final stacked ensemble (2×GRU + Transformer + TCN + LightGBM)** | **1.418** | **1.432** |
 
-CV numbers for the ensemble are nested (the stacker is fitted on 4 folds and scored on the 5th). The test set has 900 labels, so its scores carry a ±0.04 standard error. The full numbers are in `results/experiment_log.csv` and in `report/report.pdf`.
+CV numbers for the ensemble are nested (the stacker is fitted on 4 folds and scored on the 5th). The test set has 900 labels, so its scores carry a ±0.04 standard error. The full numbers are in `results/experiment_log.csv`.
 
 ## Repository layout
 
 ```
 EventFlow.ipynb          main notebook (extends the course template): EDA → validation → models →
                          ensemble → ablations → error analysis → test evaluation → generation
-run_all.sh               one command that regenerates every result, figure, the notebook and the report
+run_all.sh               one command that regenerates every result, figure, and the notebook
 requirements.txt
 src/
   config.py              paths, constants, class list, test-like position range
