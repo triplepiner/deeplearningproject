@@ -14,3 +14,4 @@ results/generation_samples.npz
 
 # Keep the report local
 /report/
+/presentation/

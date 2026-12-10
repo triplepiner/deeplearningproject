@@ -241,10 +241,10 @@ def fig_error_analysis(y, p, ts, reliability_df, per_class, name="error_analysis
     return save(fig, name)
 
 
-def fig_generation(diag, samples, tr, real_rows, prefix_len, horizon, name="generation"):
+def fig_generation(diag, samples, tr, real_rows, prefix_len, horizon, name="generation", examples=(3, 17, 26)):
     style()
-    fig = plt.figure(figsize=(12, 6.8))
-    gs = fig.add_gridspec(2, 3, height_ratios=[1, 1.15], hspace=0.55, wspace=0.55)
+    fig = plt.figure(figsize=(12, 8.2))
+    gs = fig.add_gridspec(2, 3, height_ratios=[1, 1.55], hspace=0.5, wspace=0.55)
     ev_real = np.stack([tr["ev"][r, prefix_len:prefix_len + horizon] for r in real_rows])
     gen = samples["gru_ev"].reshape(-1, horizon)
     mk = samples["markov_ev"].reshape(-1, horizon)
@@ -293,24 +293,36 @@ def fig_generation(diag, samples, tr, real_rows, prefix_len, horizon, name="gene
     # operational events green/neutral, RECOVERY a light neutral background
     pal = [EVENT_COLORS[e] for e in EVENTS]
     cmap = ListedColormap(pal)
-    i0 = 3
-    r = real_rows[i0]
-    strip = [tr["ev"][r, prefix_len - 25:prefix_len + horizon]]
-    labels = ["real (prefix | continuation)"]
-    for s in range(4):
-        strip.append(np.r_[tr["ev"][r, prefix_len - 25:prefix_len], samples["gru_ev"][i0, s]])
-        labels.append(f"GRU sample {s + 1}")
-    strip.append(np.r_[tr["ev"][r, prefix_len - 25:prefix_len], samples["greedy_ev"][i0, 0]])
-    labels.append("GRU greedy")
-    S = np.stack(strip)
+    cmap.set_bad("white")
+    tail = 20
+    rows_, labels = [], []
+    # three held-out prefixes cut in different phases: warnings, faults, recovery
+    for tag, i0, n_s, greedy in (("A", examples[0], 2, True), ("B", examples[1], 2, False),
+                                 ("C", examples[2], 2, False)):
+        r = real_rows[i0]
+        pre = tr["ev"][r, prefix_len - tail:prefix_len]
+        if rows_:
+            rows_.append(np.full(tail + horizon, np.nan))
+            labels.append("")
+        rows_.append(np.r_[pre, tr["ev"][r, prefix_len:prefix_len + horizon]].astype(float))
+        labels.append(f"{tag}: real")
+        for s in range(n_s):
+            rows_.append(np.r_[pre, samples["gru_ev"][i0, s]].astype(float))
+            labels.append(f"{tag}: GRU sample {s + 1}")
+        if greedy:
+            rows_.append(np.r_[pre, samples["greedy_ev"][i0, 0]].astype(float))
+            labels.append(f"{tag}: GRU greedy")
+    S = np.ma.masked_invalid(np.stack(rows_))
     ax.imshow(S, cmap=cmap, vmin=-0.5, vmax=13.5, aspect="auto", interpolation="nearest")
-    ax.axvline(24.5, color="white", lw=3)
-    ax.axvline(24.5, color=INK, lw=1)
-    ax.set_yticks(range(len(labels)), labels, fontsize=7)
-    ax.set_xticks([0, 24.5, 24.5 + horizon], ["-25", "cut", f"+{horizon}"])
+    ax.axvline(tail - 0.5, color="white", lw=3)
+    ax.axvline(tail - 0.5, color=INK, lw=1)
+    ax.set_yticks([k for k, l in enumerate(labels) if l], [l for l in labels if l], fontsize=7)
+    ax.set_xticks([0, tail - 0.5, tail - 0.5 + horizon], [f"-{tail}", "cut", f"+{horizon}"])
     ax.grid(False)
-    ax.set_title("(d) Example rollout from one held-out prefix (colour = event class)")
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.set_title("(d) Three held-out prefixes: real continuation vs GRU samples (colour = event class)")
     handles = [plt.Rectangle((0, 0), 1, 1, color=pal[c]) for c in range(N_CLASSES)]
     ax.legend(handles, [SHORT[e] for e in EVENTS], ncol=7, fontsize=6.5, loc="upper center",
-              bbox_to_anchor=(0.5, -0.12))
+              bbox_to_anchor=(0.5, -0.07))
     return save(fig, name)

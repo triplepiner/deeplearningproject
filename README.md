@@ -47,7 +47,6 @@ results/
   preds/*_test.npy       test-set probabilities of every model (OOF files are regenerated, not committed)
   final_test_predictions.csv
   figures/
-report/                  LaTeX source and PDF of the written report
 ```
 
 ## Reproducing
@@ -62,7 +61,7 @@ report/                  LaTeX source and PDF of the written report
 
    This takes about 4–5 h on an Apple M4 Max. The networks use MPS, CUDA or CPU automatically.
 
-To only re-render the analysis from the cached predictions, open `EventFlow.ipynb` and run it with `RETRAIN = False`, which is the default.
+**About the notebook.** `EventFlow.ipynb` is committed with all outputs, so it can be read without running anything. Re-running it with `RETRAIN = False` (the default) reads cached out-of-fold predictions from `results/preds/*_oof.npy`. Those files are about 600 MB, so they are **not in git**: on a fresh clone, run `bash run_all.sh` once first (or set `RETRAIN = True`). The small per-model test predictions (`results/preds/*_test.npy`) and `results/final_test_predictions.csv` are committed.
 
 Individual steps, for example:
 
@@ -83,3 +82,4 @@ python -m src.ensemble --models gru transformer tcn lgbm
 
 * No pretrained weights or external data are used. Every parameter is learned from `eventflow_train.csv`.
 * Seeds are fixed (`RANDOM_STATE = 2210`). Small run-to-run differences can still occur on GPU/MPS backends.
+* `run_all.sh` reproduces every final result: 5-fold scores, test predictions, ensemble, ablations and generation. The development-fold tuning record (`results/dev_experiments.jsonl`) came from exploratory runs. `python -m src.dev_experiments` re-runs those configurations, but expect agreement to within about ±0.002, not to the last digit.
