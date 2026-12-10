@@ -11,3 +11,6 @@ report/*.log
 report/*.out
 results/preds/*_oof.npy
 results/generation_samples.npz
+
+# Keep the report local
+/report/
